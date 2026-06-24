@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StepZone | Sneaker Store</title>
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="StepZone">
+      <span class="brand-mark">SZ</span>
+      <span id="storeName">StepZone</span>
+    </a>
+    <nav class="nav">
+      <a href="#products" data-i18n="navProducts">المنتجات</a>
+      <a href="#fit" data-i18n="navFit">اعرف مقاسك</a>
+      <a href="#offers" data-i18n="navOffers">العروض</a>
+      <a href="#contact" data-i18n="navContact">التواصل</a>
+    </nav>
+    <div class="top-actions">
+      <button class="tool-btn" id="langToggle" type="button" title="Language">EN</button>
+      <button class="tool-btn" id="themeToggle" type="button" title="Dark mode">◐</button>
+      <button class="tool-btn cart-btn" id="cartToggle" type="button" title="Cart">Cart <b id="cartCount">0</b></button>
+      <button class="admin-link" id="openAdmin" type="button" data-i18n="adminLogin">دخول الأدمن</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-content">
+        <p class="eyebrow" id="heroEyebrow">تشكيلة 2026 وصلت</p>
+        <h1 id="heroTitle">كوتشات أصلية لستايل أسرع، أريح، وأجرأ.</h1>
+        <p id="heroText">اختار موديلك من أحدث الكوتشات الأصلية، مع مقاسات دقيقة، شحن سريع، وتجربة شراء سهلة.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#products" data-i18n="shopNow">تسوق الآن</a>
+          <a class="secondary-btn" href="#fit" data-i18n="findSize">اعرف مقاسك</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <span data-i18n="dropLabel">New Drop</span>
+        <strong>Air Zoom Pulse</strong>
+        <small data-i18n="dropText">Lightweight daily performance</small>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div><strong>+120</strong><span data-i18n="statModels">موديل متاح</span></div>
+      <div><strong>48h</strong><span data-i18n="statDelivery">توصيل سريع</span></div>
+      <div><strong>14</strong><span data-i18n="statReturns">يوم استبدال</span></div>
+      <div><strong>AI</strong><span data-i18n="statFit">مساعد مقاس</span></div>
+    </section>
+
+    <section class="section-head" id="products">
+      <div>
+        <p class="eyebrow" data-i18n="allModels">كل الموديلات</p>
+        <h2 data-i18n="productsTitle">اختار الكوتش المناسب</h2>
+      </div>
+      <div class="filters" id="filters"></div>
+    </section>
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+
+    <section class="fit-section" id="fit">
+      <div class="fit-copy">
+        <p class="eyebrow" data-i18n="fitEyebrow">AI Fit Assistant</p>
+        <h2 data-i18n="fitTitle">خلي العميل يعرف مقاسه قبل الطلب</h2>
+        <p data-i18n="fitText">اكتب طول القدم بالسنتيمتر، اختار عرض القدم ونوع الاستخدام، والمساعد يقترح المقاس الأنسب.</p>
+      </div>
+      <form class="fit-tool" id="fitForm">
+        <label><span data-i18n="footLength">طول القدم بالسنتيمتر</span><input id="footLength" type="number" min="20" max="34" step="0.1" placeholder="مثال: 26.5" required /></label>
+        <label><span data-i18n="footWidth">عرض القدم</span><select id="footWidth"><option value="regular" data-i18n="regular">عادي</option><option value="wide" data-i18n="wide">عريض</option><option value="narrow" data-i18n="narrow">رفيع</option></select></label>
+        <label><span data-i18n="usage">الاستخدام</span><select id="fitUsage"><option value="daily" data-i18n="daily">استخدام يومي</option><option value="running" data-i18n="running">جري وتمرين</option><option value="style" data-i18n="style">ستايل وخروجات</option></select></label>
+        <button class="primary-btn full" type="submit" data-i18n="calculateSize">احسب المقاس</button>
+        <div class="fit-result" id="fitResult" hidden></div>
+      </form>
+    </section>
+
+    <section class="offer-band" id="offers">
+      <div>
+        <p class="eyebrow" data-i18n="limitedOffer">عرض محدود</p>
+        <h2 id="offerTitle">خصم 20% على كوتشات الجري</h2>
+        <p id="offerText">العرض متاح حتى نهاية الأسبوع على المقاسات المتوفرة.</p>
+      </div>
+      <a class="primary-btn" href="#products" data-i18n="claimOffer">استغل العرض</a>
+    </section>
+
+    <section class="contact" id="contact">
+      <div>
+        <p class="eyebrow" data-i18n="contactEyebrow">تواصل معنا</p>
+        <h2 data-i18n="contactTitle">جاهزين نساعدك تختار المقاس والموديل</h2>
+      </div>
+      <div class="contact-list">
+        <a id="phoneLink" href="tel:+201000000000">+20 100 000 0000</a>
+        <a id="whatsappLink" href="https://wa.me/201000000000" target="_blank" rel="noreferrer" data-i18n="whatsapp">واتساب</a>
+        <span id="addressText">القاهرة، مصر</span>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-panel">
+      <div class="drawer-head"><h2 data-i18n="cart">السلة</h2><button class="icon-only" id="closeCart" type="button">×</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-total"><span data-i18n="total">الإجمالي</span><strong id="cartTotal">0 ج.م</strong></div>
+      <a class="primary-btn full" id="checkoutBtn" href="#" target="_blank" rel="noreferrer" data-i18n="orderWhatsapp">اطلب عبر واتساب</a>
+    </div>
+  </aside>
+
+  <aside class="modal" id="adminModal" aria-hidden="true">
+    <div class="modal-panel">
+      <button class="icon-only modal-close" id="closeAdmin" type="button">×</button>
+      <section id="loginView">
+        <p class="eyebrow" data-i18n="adminPanel">لوحة التحكم</p>
+        <h2 data-i18n="adminSignIn">تسجيل دخول الأدمن</h2>
+        <form id="loginForm" class="form">
+          <label><span data-i18n="username">اسم المستخدم</span><input id="username" type="text" autocomplete="username" required /></label>
+          <label><span data-i18n="password">كلمة المرور</span><input id="password" type="password" autocomplete="current-password" required /></label>
+          <button class="primary-btn full" type="submit" data-i18n="login">دخول</button>
+          <p class="hint" data-i18n="defaultLogin">الافتراضي: admin / admin123</p>
+          <p class="error" id="loginError"></p>
+        </form>
+      </section>
+      <section id="adminView" class="admin-view" hidden>
+        <div class="admin-head"><div><p class="eyebrow" data-i18n="adminPanel">لوحة التحكم</p><h2 data-i18n="manageStore">إدارة المتجر</h2></div><button class="secondary-btn" id="logoutBtn" type="button" data-i18n="logout">خروج</button></div>
+        <div class="admin-tabs" role="tablist">
+          <button class="tab active" data-tab="productsPanel" type="button" data-i18n="tabProducts">المنتجات</button>
+          <button class="tab" data-tab="contentPanel" type="button" data-i18n="tabContent">المحتوى</button>
+          <button class="tab" data-tab="settingsPanel" type="button" data-i18n="tabSettings">الإعدادات</button>
+          <button class="tab" data-tab="securityPanel" type="button" data-i18n="tabSecurity">الأمان</button>
+        </div>
+        <div class="admin-panel" id="productsPanel">
+          <form id="productForm" class="form grid-form">
+            <input type="hidden" id="productId" />
+            <label><span data-i18n="productName">اسم المنتج</span><input id="productName" type="text" required /></label>
+            <label><span data-i18n="price">السعر</span><input id="productPrice" type="number" min="1" required /></label>
+            <label><span data-i18n="category">القسم</span><input id="productCategory" type="text" required /></label>
+            <label><span data-i18n="imageUrl">رابط الصورة</span><input id="productImage" type="url" required /></label>
+            <label><span data-i18n="sizes">المقاسات</span><input id="productSizes" type="text" placeholder="40, 41, 42" required /></label>
+            <label><span data-i18n="description">الوصف</span><textarea id="productDescription" rows="3" required></textarea></label>
+            <label class="check"><input id="productFeatured" type="checkbox" /> <span data-i18n="featured">مميز</span></label>
+            <div class="form-actions"><button class="primary-btn" type="submit" data-i18n="saveProduct">حفظ المنتج</button><button class="secondary-btn" id="resetProductForm" type="button" data-i18n="clear">تفريغ</button></div>
+          </form>
+          <div class="admin-list" id="adminProducts"></div>
+        </div>
+        <div class="admin-panel" id="contentPanel" hidden>
+          <form id="contentForm" class="form grid-form">
+            <label><span data-i18n="smallTitle">عنوان صغير</span><input id="editHeroEyebrow" type="text" required /></label>
+            <label><span data-i18n="heroTitleInput">عنوان الهيرو</span><input id="editHeroTitle" type="text" required /></label>
+            <label><span data-i18n="heroTextInput">نص الهيرو</span><textarea id="editHeroText" rows="3" required></textarea></label>
+            <label><span data-i18n="offerTitleInput">عنوان العرض</span><input id="editOfferTitle" type="text" required /></label>
+            <label><span data-i18n="offerTextInput">نص العرض</span><textarea id="editOfferText" rows="3" required></textarea></label>
+            <button class="primary-btn" type="submit" data-i18n="saveContent">حفظ المحتوى</button>
+          </form>
+        </div>
+        <div class="admin-panel" id="settingsPanel" hidden>
+          <form id="settingsForm" class="form grid-form">
+            <label><span data-i18n="storeNameInput">اسم المتجر</span><input id="editStoreName" type="text" required /></label>
+            <label><span data-i18n="phone">رقم الهاتف</span><input id="editPhone" type="tel" required /></label>
+            <label><span data-i18n="whatsappNo">رقم واتساب</span><input id="editWhatsapp" type="tel" required /></label>
+            <label><span data-i18n="address">العنوان</span><input id="editAddress" type="text" required /></label>
+            <button class="primary-btn" type="submit" data-i18n="saveSettings">حفظ الإعدادات</button>
+            <button class="danger-btn" id="resetStore" type="button" data-i18n="resetStore">استرجاع الافتراضي</button>
+          </form>
+        </div>
+        <div class="admin-panel" id="securityPanel" hidden>
+          <form id="securityForm" class="form grid-form">
+            <label><span data-i18n="oldPassword">كلمة المرور الحالية</span><input id="oldPassword" type="password" required /></label>
+            <label><span data-i18n="newPassword">كلمة المرور الجديدة</span><input id="newPassword" type="password" minlength="6" required /></label>
+            <label><span data-i18n="confirmPassword">تأكيد كلمة المرور</span><input id="confirmPassword" type="password" minlength="6" required /></label>
+            <button class="primary-btn" type="submit" data-i18n="changePassword">تغيير الباسورد</button>
+            <p class="hint" id="securityMessage"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
